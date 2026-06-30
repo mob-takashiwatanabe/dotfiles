@@ -4,5 +4,10 @@
 
 dir="$(cd "$(dirname "${BASH_SOURCE:-${(%):-%N}}")"; pwd)"
 
-# 各環境のファイル読み込み
-[ -f $dir/`uname`/.zshrc ] && . $dir/`uname`/.zshrc
+case "$(uname -s)" in
+  Darwin*) _os="mac" ;;
+  Linux*)  _os="linux" ;;
+  *)       _os="linux" ;;
+esac
+
+[ -f "$dir/$_os/.zshrc" ] && . "$dir/$_os/.zshrc"
