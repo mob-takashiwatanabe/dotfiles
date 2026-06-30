@@ -27,17 +27,17 @@
 	mktag = tag -a
 	rv = revert
 	rmbra = "!f () { git branch --merged | grep -v '*' | xargs git branch -d; };f"
-	
-	## fuzzy xxx
-	## http://repo.msys2.org/msys/x86_64/fzy-1.0-1-x86_64.pkg.tar.xz から直接DLして配置
+
+    cleanup = "!git branch --merged | grep -v '^*' | grep -v 'main' | grep -v 'develop' | xargs -n 1 git branch -d"
+
 	fco = !echo "Used git switch or git fsw"
 	cof = !echo "Used git switch or git swf"
-	fsw = !git sw $(git br | fzy -l 20)
-	swf = !git sw $(git br | fzy -l 20)
-	frmbr = !git rmbr $(git br | fzy)
-	rmbrf = !git rmbr $(git br | fzy)
-	frmbrd = !git rmbrd $(git br | fzy)
-	rmbrdf = !git rmbrd $(git br | fzy)
+	fsw = !git sw $(git br | fzf --layout=reverse --height=20)
+	swf = !git sw $(git br | fzf --layout=reverse --height=20)
+	frmbr = !git rmbr $(git br | fzf --layout=reverse --height=20)
+	rmbrf = !git rmbr $(git br | fzf --layout=reverse --height=20)
+	frmbrd = !git rmbrd $(git br | fzf --layout=reverse --height=20)
+	rmbrdf = !git rmbrd $(git br | fzf --layout=reverse --height=20)
 
 	#log関連
 	log-grach = log --graph --date=short --pretty=format:'%Cgreen%h %cd %Cblue%cn %Creset%s'

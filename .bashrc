@@ -6,7 +6,7 @@
 alias la='ls -a -1'
 alias ll='ls -l -1'
 alias l='ls -CF'
-alias repo='cd $(ghq root)/$(ghq list | fzy)'
+alias repo='cd $(ghq root)/$(ghq list | fzf --layout=reverse --height=20)'
 
 dir=$(cd $(dirname ${BASH_SOURCE:-$0}); pwd)
 
