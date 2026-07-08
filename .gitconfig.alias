@@ -6,6 +6,8 @@
 	bre = branch --edit-description
 	co = checkout
 	sw = switch
+	csw = switch -c
+	swc = switch -c
 	re = restore
 	ci = commit
 	df = diff
