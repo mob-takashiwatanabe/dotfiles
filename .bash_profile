@@ -2,16 +2,17 @@
 # .bash_profile #
 # ============= #
 
-dir=$(cd $(dirname ${BASH_SOURCE:-$0}); pwd)
+dir=$(cd "$(dirname "${BASH_SOURCE:-$0}")"; pwd)
 
-_uname=uname
-if [[ "$(uname)" == MINGW64_NT-10.0* ]]; then
-	_uname="MINGW64_NT-10.0"
-fi
+case "$(uname -s)" in
+  Darwin*)              _os="mac" ;;
+  Linux*)               _os="linux" ;;
+  MINGW*|MSYS*|CYGWIN*) _os="windows" ;;
+  *)                    _os="linux" ;;
+esac
 
-# 各環境のファイル読み込み
-[ -f $dir/$_uname/.bash_profile ] && . $dir/$_uname/.bash_profile
+[ -f "$dir/$_os/.bash_profile" ] && . "$dir/$_os/.bash_profile"
 
-if [ -f ~/.bashrc ] ; then
-. ~/.bashrc
+if [ -f ~/.bashrc ]; then
+  . ~/.bashrc
 fi
