@@ -11,5 +11,7 @@ declare -x LANG="ja_JP.UTF-8"
 
 PATH="/c/Windows/System32/OpenSSH:${PATH}"
 
+eval "$(fnm env --shell bash)"
+
 # 文字化け対策
 # cmd //c chcp 65001
